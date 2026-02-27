@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="Rejoindre.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <!-- <h1> STILL UNDER CONSTRUCTION</h1> -->
+    <!-- <div class="conatainer"> -->
+    <div class="rjd" id="container">
+        <div class="form-container jeune">
+            <form>
+                <div class="Jeune_Fleche" id="FlecheRetour_Jeune">Retour</div>
+                <h1>Inscrivez-vous</h1>
+                <input type="text" placeholder="Nom">
+                <input type="text" placeholder="Prenom">
+                <input type="email" placeholder="Email">
+                <input type="tel" placeholder="Téléphone">
+                <input type="text" placeholder="Niveau Scolaire">
+                <button>S'inscrire</button>
+            </form>
+        </div>
+        <div class="form-container encadrant">
+            <form>
+                <div class="Encadrant_Fleche" id="FlecheRetour_Encadrant">Retour</div>
+                <h1>Rejoingnez-nous</h1>
+                <input type="text" placeholder="Nom">
+                <input type="text" placeholder="Prenom">
+                <input type="email" placeholder="Email">
+                <input type="tel" placeholder="Téléphone">
+                <input type="text" placeholder="Profession">
+                <input type="text" placeholder="Domaine De Compétence">
+                <button>S'inscrire</button>
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <h1>Rejoignez-nous</h1>
+                <div class="toggle-panel toggle-left">
+                    <button class="bnv fw-bold rounded-pill" id="Jeune">
+                        <i class="fa-solid fa-user fs-4 mx-auto" style="color: rgb(36, 87, 63);"></i> <br> Je suis un
+                        Jeune</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <button class="bnv fw-bold rounded-pill" id="Encadrant">
+                        <i class="fa-solid fa-chalkboard-user fs-4 " style="color: rgb(36, 87, 63);"></i> <br> Je
+                        suis un
+                        Encadrant</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const retour_jeune = document.getElementById("FlecheRetour_Jeune")
+        const retour_encadrant = document.getElementById("FlecheRetour_Encadrant")
+
+        const container = document.getElementById('container');
+        const jeuneBtn = document.getElementById('Jeune');
+        const encadrantBtn = document.getElementById('Encadrant');
+
+        encadrantBtn.addEventListener('click', () => {
+            container.classList.remove("active");
+            container.classList.add("slide-left");
+            container.classList.remove("slide-right");
+
+            encadrantBtn.classList.add("active-btn");
+            jeuneBtn.classList.remove("active-btn");
+            retour_encadrant.style.display = "block"
+        });
+
+        jeuneBtn.addEventListener('click', () => {
+            container.classList.remove("active");
+            container.classList.add("slide-right");
+            container.classList.remove("slide-left");
+
+            jeuneBtn.classList.add("active-btn");
+            encadrantBtn.classList.remove("active-btn");
+            retour_jeune.style.display = "block"
+        });
+
+        retour_jeune.addEventListener('click', () => {
+            container.classList.remove("slide-left", "slide-right");
+            retour.style.display = "none"; // cacher la flèche
+            jeuneBtn.classList.remove("active-btn");
+            encadrantBtn.classList.remove("active-btn");
+        });
+
+        retour_encadrant.addEventListener('click', () => {
+            container.classList.remove("slide-left", "slide-right");
+            retour.style.display = "none"; // cacher la flèche
+            jeuneBtn.classList.remove("active-btn");
+            encadrantBtn.classList.remove("active-btn");
+        });
+
+
+    </script>
+</body>
+
+</html>
